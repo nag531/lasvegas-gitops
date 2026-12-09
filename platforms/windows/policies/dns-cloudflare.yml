@@ -1,0 +1,24 @@
+- name: Windows - DNS resolves through Cloudflare (1.1.1.1)
+  # Passes when every network interface that has an IPv4 address has a
+  # static DNS server list starting with 1.1.1.1.
+  query: |
+    SELECT 1 WHERE NOT EXISTS (
+      SELECT 1 FROM registry ip
+      WHERE ip.key LIKE 'HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters\Interfaces\%'
+        AND ip.name IN ('IPAddress', 'DhcpIPAddress')
+        AND ip.data NOT IN ('', '0.0.0.0')
+        AND NOT EXISTS (
+          SELECT 1 FROM registry ns
+          WHERE ns.path = ip.key || '\NameServer'
+            AND ns.data LIKE '1.1.1.1%'
+        )
+    );
+  critical: false
+  description: This computer isn't using Cloudflare (1.1.1.1) for DNS on all of its network connections.
+  resolution: |
+    Fleet sets DNS to 1.1.1.1 (with 1.0.0.1 as backup) on every network adapter automatically. If this keeps failing, contact IT.
+  platform: windows
+  labels_exclude_any:
+    - AWS Windows instances
+  run_script:
+    path: ../scripts/set-dns-cloudflare.ps1
