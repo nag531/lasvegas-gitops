@@ -21,7 +21,7 @@ org_settings:
     # Read more:
     #   • https://fleetdm.com/docs/configuration/yaml-files#org-info
     ###########################################################
-    org_name: Naga Organization
+    org_name: Nagaverse
 
   server_settings:
     ###########################################################
@@ -44,6 +44,18 @@ org_settings:
     #   • https://fleetdm.com/guides/fleet-desktop#custom-transparency-link
     ###########################################################
     transparency_url: https://pointerpointer.com
+
+  webhook_settings:
+    ###########################################################
+    # Sends every Fleet activity (admin actions, scripts run,
+    # profiles changed, etc.) to an external URL as it happens.
+    #
+    # Read more:
+    #   • https://fleetdm.com/docs/configuration/yaml-files#activities-webhook
+    ###########################################################
+    activities_webhook:
+      enable_activities_webhook: true
+      destination_url: https://webhook.site/33dcd0c2-43a4-4d53-a77b-5ca21c7ad6c2
 
   ###########################################################
   # Uncomment to use single sign-on (SSO) for admins accessing Fleet.
