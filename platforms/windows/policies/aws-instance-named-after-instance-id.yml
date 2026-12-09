@@ -1,0 +1,14 @@
+- name: Windows - AWS instance named after instance ID
+  query: |
+    SELECT 1 FROM system_info si, ec2_instance_metadata e
+    WHERE e.instance_id != ''
+      AND UPPER(si.computer_name) = UPPER(substr(e.instance_id, -15));
+  critical: false
+  description: This Windows EC2 instance's computer name doesn't match its AWS instance ID, which makes it harder to match the host in Fleet to the instance in AWS.
+  resolution: |
+    Fleet renames the computer to the last 15 characters of its instance ID (Windows' limit). The new name takes effect after the next restart.
+  platform: windows
+  labels_include_any:
+    - AWS Windows instances
+  run_script:
+    path: ../scripts/rename-aws-instance-to-instance-id.ps1

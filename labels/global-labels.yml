@@ -9,3 +9,9 @@
   description: Hosts that have been up for more than 30 days without a reboot
   query: SELECT 1 FROM uptime WHERE total_seconds > 30 * 86400;
   label_membership_type: dynamic
+
+- name: AWS Windows instances
+  description: Windows hosts running as Amazon EC2 instances
+  query: SELECT 1 FROM ec2_instance_metadata WHERE instance_id != '';
+  label_membership_type: dynamic
+  platform: windows
