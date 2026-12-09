@@ -197,6 +197,13 @@ software:
     #     - Communication
     #   labels_include_any:
     #     - "x86-based Windows hosts"
+    - slug: zoom/windows # Zoom for Windows
+      self_service: true
+      setup_experience: true
+      categories:
+        - Communication
+      post_install_script:
+        path: ../platforms/windows/software/zoom-post-install.ps1
 
   packages: # Custom packages (if any)
     # macOS custom packages
