@@ -74,7 +74,33 @@ controls:
 ###########################################################
 # Apps to make available from the Apple App Store or Google Play
 ###########################################################
+###########################################################
+# Policies & automations
+#
+# Cloudflare WARP is installed automatically on any Windows
+# device in this fleet that doesn't have it.
+###########################################################
+policies:
+  - name: Windows - Cloudflare WARP installed
+    query: SELECT 1 FROM programs WHERE name LIKE 'Cloudflare WARP%';
+    critical: false
+    description: Cloudflare WARP isn't installed on this Windows device.
+    resolution: Fleet installs and configures Cloudflare WARP automatically. If this keeps failing, contact IT.
+    platform: windows
+    install_software:
+      fleet_maintained_app_slug: cloudflare-warp/windows
+
 software:
+  fleet_maintained_apps:
+    ###########################################################
+    # Windows apps
+    ###########################################################
+    - slug: cloudflare-warp/windows # Cloudflare WARP for Windows
+      self_service: false
+      setup_experience: true
+      post_install_script:
+        path: ../platforms/windows/software/cloudflare-warp-post-install.ps1
+
   app_store_apps:
     ###########################################################
     # iOS apps
