@@ -67,6 +67,9 @@ controls:
   # ipados_updates:
   #   deadline: "2030-04-01"
   #   minimum_version: "18.5"
+  windows_updates:
+    deadline_days: 30
+    grace_period_days: 7
 
 ###########################################################
 # Apps to make available from the Apple App Store or Google Play
