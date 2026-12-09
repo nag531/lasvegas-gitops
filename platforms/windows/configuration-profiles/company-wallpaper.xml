@@ -1,0 +1,11 @@
+<Replace>
+  <Item>
+    <Target>
+      <LocURI>./Vendor/MSFT/Personalization/DesktopImageUrl</LocURI>
+    </Target>
+    <Meta>
+      <Format xmlns="syncml:metinf">chr</Format>
+    </Meta>
+    <Data>https://images.dog.ceo/breeds/dalmatian/cooper1.jpg</Data>
+  </Item>
+</Replace>
