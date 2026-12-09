@@ -57,6 +57,16 @@ org_settings:
       enable_activities_webhook: true
       destination_url: https://webhook.site/33dcd0c2-43a4-4d53-a77b-5ca21c7ad6c2
 
+    ###########################################################
+    # Posts when a host starts failing a global ("All fleets")
+    # policy that has `webhooks_and_tickets_enabled: true`.
+    # Each fleet sets its own in fleets/*.yml.
+    ###########################################################
+    failing_policies_webhook:
+      enable_failing_policies_webhook: true
+      destination_url: https://webhook.site/33dcd0c2-43a4-4d53-a77b-5ca21c7ad6c2
+      host_batch_size: 0
+
   ###########################################################
   # Uncomment to use single sign-on (SSO) for admins accessing Fleet.
   #
