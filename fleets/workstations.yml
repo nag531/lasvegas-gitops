@@ -15,6 +15,23 @@
 #
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 name: "💻 Workstations"
+
+###########################################################
+# Failing policy alerts
+#
+# Posts to this URL when a host starts failing a policy
+# that has `webhooks_and_tickets_enabled: true`.
+#
+# Read more:
+#   • https://fleetdm.com/docs/using-fleet/automations
+###########################################################
+settings:
+  webhook_settings:
+    failing_policies_webhook:
+      enable_failing_policies_webhook: true
+      destination_url: https://webhook.site/33dcd0c2-43a4-4d53-a77b-5ca21c7ad6c2
+      host_batch_size: 0
+
 controls:
   setup_experience:
     ###########################################################
