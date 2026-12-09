@@ -1,0 +1,14 @@
+- name: Windows - Bluetooth file sharing disabled
+  query: |
+    SELECT 1 FROM registry
+    WHERE path = 'HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\PolicyManager\current\device\Bluetooth\ServicesAllowedList'
+      AND data != ''
+      AND data NOT LIKE '%00001105-%'
+      AND data NOT LIKE '%00001106-%';
+  critical: false
+  description: Bluetooth file sharing (OBEX Object Push / File Transfer) is allowed on this computer, which lets nearby devices send or receive files without going through company controls.
+  resolution: |
+    Fleet will turn off Bluetooth file sharing automatically. Your Bluetooth headphones, mice and keyboards will keep working. If this keeps failing, contact IT.
+  platform: windows
+  run_script:
+    path: ../scripts/disable-bluetooth-file-transfer.ps1
