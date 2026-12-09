@@ -89,6 +89,16 @@ controls:
   windows_settings:
     configuration_profiles:
       - paths: ../platforms/windows/configuration-profiles/*.xml
+    ###########################################################
+    # BitLocker disk encryption, with recovery keys escrowed
+    # to Fleet. End users are prompted on their "My device"
+    # page to set a startup PIN.
+    #
+    # Read more:
+    #   • https://fleetdm.com/guides/enforce-disk-encryption
+    ###########################################################
+    enable_disk_encryption: true
+    require_bitlocker_pin: true
 
   ###########################################################
   # Managed disk encryption
