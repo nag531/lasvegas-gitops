@@ -1,0 +1,11 @@
+- name: Engineering department
+  description: Hosts whose end user is in the Engineering department, according to the identity provider (IdP)
+  label_membership_type: host_vitals
+  criteria:
+    vital: end_user_idp_department
+    value: Engineering
+
+- name: Not rebooted in 30+ days
+  description: Hosts that have been up for more than 30 days without a reboot
+  query: SELECT 1 FROM uptime WHERE total_seconds > 30 * 86400;
+  label_membership_type: dynamic
